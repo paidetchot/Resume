@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรเจกต์ - TrinResume</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+    :root {
+      --primary-color: #ffffff;
+      --secondary-color: #cccccc;
+      --text-color: #e5e5e5;
+      --light-bg: #121212;
+      --white: #161616;
+      --accent: #333333;
+      --gray-bg: #1a1a1a;
+      --hero-bg: #0f0f0f;
+      --about-bg: #1a1a1a;
+      --services-bg: #161616;
+      --cta-bg: #333333;
+      --footer-bg: #0a0a0a;
+    }
+        /* สไตล์สำหรับ Featured Projects */
+        .featured-projects {
+            padding: 40px 0;
+            background-color: #121212;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: #0094ff;
+            display: block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .section-heading {
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 60px;
+            color: #f0f0f0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .section-title.show,
+        .section-heading.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .project-card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .project-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 24px;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-top: 0;
+            margin-bottom: 16px;
+            color: #f0f0f0;
+        }
+
+        .project-description {
+            color: #b0b0b0;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            margin-bottom: 24px;
+            color: #0094ff;
+            font-size: 0.9rem;
+        }
+
+        .project-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .project-link {
+            display: flex;
+            align-items: center;
+            margin-right: 16px;
+            color: #f0f0f0;
+            text-decoration: none;
+            border: 1px solid #333;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .project-link:hover {
+            background-color: #0094ff;
+            color: #000;
+            border-color: #0094ff;
+        }
+
+        .project-link svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+        }
+
+        /* ปรับสไตล์ส่วนท้าย */
+        footer {
+            background-color: #1a1a1a;
+            padding: 40px 0;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-left: 24px;
+        }
+
+        .footer-links a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #0094ff;
+        }
+
+        /* Hero section - based on the image */
+        .hero {
+            background-color: #1a1a1a;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border: 3px solid #0094ff;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+        }
+
+        .developer-title {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 1rem;
+            color: #b0b0b0;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* ปรับสำหรับหน้าจอมือถือ */
+        @media (max-width: 900px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                margin-top: 24px;
+            }
+
+            .footer-links li:first-child {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">
+                <div class="logo-line"></div>
+                <span class="logo-text">TrinResume</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="expertise.html">About</a></li>
+                <li><a href="services.html">Project</a></li>
+
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <section class="featured-projects">
+        <div class="container">
+            <span class="section-title animated">ผลงานของฉัน</span>
+            <h2 class="section-heading animated">โปรเจกต์ที่ผ่านมา</h2>
+
+            <div class="projects-grid">
+                <div class="project-card animated">
+                    <div class="project-image">
+                        <img src="/images/mechanic.jpg" alt="Personal Website">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">เว็บไซต์บริการจัดหาช่าง</h3>
+                        <p class="project-description">พัฒนาเว็บไซต์สำหรับติดต่อและติดตามการทำงานของช่าง</p>
+                        <div class="project-tech">HTML, CSS, JavaScript, Express.js, MySQL</div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                                ดูเว็บไซต์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animated">
+                    <div class="project-image">
+                        <img src="/images/stt.jpg" alt="Sahabat Muslim">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">แอพแปลงเสียงพูดเป็นข้อความและแปลความหมาย</h3>
+                        <p class="project-description">พัฒนาแอพพลิเคชันบนมือถือสำหรับถอดคำจากคำพูดเป็นข้อความ
+                            พร้อมแปลภาษา มีระบบลงทะเบียนด้วยgoogle</p>
+                        <div class="project-tech">Flutter, Dart, Firebase</div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                                ดูเว็บไซต์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animated">
+                    <div class="project-image">
+                        <img src="/images/waterlevel.png" alt="SISTEKDES">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">เว็บไซต์ตรวจสอบระดับน้ำ</h3>
+                        <p class="project-description">เว็ปไซต์เเสดงผลของระดับน้ำในเขื่อนของประเทศไทยเเบบเรียลไทม์</p>
+                        <div class="project-tech">HTML, CSS, JavaScript, Python, MongoDB</div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                                ดูเว็บไซต์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animated">
+                    <div class="project-image">
+                        <img src="/images/websitestt.png" alt="SISTEKDES">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">เว็บไซต์แปลงเสียงพูดเป็นข้อความและแปลความหมาย</h3>
+                        <p class="project-description">เว็บไซต์สำหรับถอดคำจากคำพูดเป็นข้อความ
+                        พร้อมแปลภาษา </p>
+                        <div class="project-tech">React, Python, JavaScript, Tailwindcss, Vite</div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                                ดูเว็บไซต์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card animated">
+                    <div class="project-image">
+                        <img src="/images/resume.png" alt="SISTEKDES">
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">เว็บไซต์resume</h3>
+                        <p class="project-description">เว็บไซต์สำหรับเเสดงผลงานเเละข้อมูลของตัวเอง</p>
+                        <div class="project-tech">Css, Html, Firebase</div>
+                        <div class="project-links">
+                            <a href="#" class="project-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                                </svg>
+                                ดูเว็บไซต์
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Function to check if element is in viewport
+            function isInViewport(element) {
+                const rect = element.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.9 &&
+                    rect.bottom >= 0
+                );
+            }
+
+            // Function to animate elements when they enter viewport
+            function animateOnScroll() {
+                // Animate text headers
+                document.querySelectorAll('.section-title, .section-heading').forEach((item, index) => {
+                    if (isInViewport(item) && !item.classList.contains('show')) {
+                        setTimeout(() => {
+                            item.classList.add('show');
+                        }, index * 100);
+                    }
+                });
+
+                // Animate project items
+                document.querySelectorAll('.project-card').forEach((item, index) => {
+                    if (isInViewport(item) && !item.classList.contains('show')) {
+                        setTimeout(() => {
+                            item.classList.add('show');
+                        }, 300 + index * 100); // Delay after headers are animated
+                    }
+                });
+            }
+
+            // Initial check for elements in viewport
+            animateOnScroll();
+
+            // Check on scroll
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+
+</html>
