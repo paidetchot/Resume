@@ -9,6 +9,7 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="language.js"></script>
     <style>
         :root {
             --primary-color: #ffffff;
@@ -378,6 +379,49 @@
                 margin-left: 20px;
             }
         }
+            /* Hide elements for different languages */
+    [lang="en"] .th-content {
+      display: none;
+    }
+
+    [lang="th"] .en-content {
+      display: none;
+    }
+
+    
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    margin-left: 30px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:first-child {
+    border-right: none;
+    border-radius: 3px 0 0 3px;
+}
+
+.lang-btn:last-child {
+    border-radius: 0 3px 3px 0;
+}
+
+.lang-btn.active {
+    background-color: var(--accent);
+    color: var(--primary-color);
+}
+
+.lang-btn:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
     </style>
 </head>
 
@@ -389,131 +433,182 @@
                 <div class="logo-line"></div>
                 <span class="logo-text">TrinResume</span>
             </a>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="expertise.html">About</a></li>
-                <li><a href="services.html">Project</a></li>
 
+            <div style="display: flex; align-items: center;">
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="th">TH</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+
+                <button class="menu-toggle" id="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html" class="th-content">หน้าหลัก</a><a href="index.html" class="en-content">Home</a>
+                </li>
+                <li><a href="expertise.html" class="th-content">เกี่ยวกับ</a><a href="expertise.html"
+                        class="en-content">About</a></li>
+                <li><a href="services.html" class="th-content">โปรเจกต์</a><a href="services.html"
+                        class="en-content">Project</a></li>
             </ul>
         </nav>
     </div>
 </header>
 
-    <section class="expertise">
-        <div class="container">
-            <h2 class="expertise-title animated">การศึกษา</h2>
+<section class="expertise">
+    <div class="container">
+        <h2 class="expertise-title animated">
+            <span class="th-content">การศึกษา</span>
+            <span class="en-content">Education</span>
+        </h2>
 
-            <div class="expertise-item animated">
-                <div class="expertise-left">
-                    <h3>ปริญญาตรี</h3>
-                    <p>2021 - 2025</p>
-                </div>
-                <div class="expertise-divider"></div>
-                <div class="expertise-right">
-                    <p>
-                        <strong>คณะวิทยาการสารสนเทศ สาขาเทคโนโลยีสารสนเทศเพื่ออุตสาหกรรมดิจิทัล</strong><br>
-                        มหาวิทยาลัยบูรพา<br>
-                        เกรดเฉลี่ย: 3.29<br>
-                        โครงงานจบการศึกษา: เว็บไซต์สำหรับติดต่อเเละติดตามการทำงานของช่าง
-                    </p>
-                </div>
+        <div class="expertise-item animated">
+            <div class="expertise-left">
+                <h3>
+                    <span class="th-content">ปริญญาตรี</span>
+                    <span class="en-content">Bachelor's Degree</span>
+                </h3>
+                <p>2021 - 2025</p>
             </div>
-
-            <div class="expertise-item animated">
-                <div class="expertise-left">
-                    <h3>Certificate</h3>
-                    <p>2025</p>
-                </div>
-                <div class="expertise-divider"></div>
-                <div class="expertise-right">
-                    <p>
-                        <strong>Certificate of internship</strong><br>
-                        VIZDATA CO., LTD.<br>
-                        Internship Certificate for completing a 5-month internship program focused on frontend
-                        developer.
-                    </p>
-                </div>
+            <div class="expertise-divider"></div>
+            <div class="expertise-right">
+                <p class="th-content">
+                    <strong>คณะวิทยาการสารสนเทศ สาขาเทคโนโลยีสารสนเทศเพื่ออุตสาหกรรมดิจิทัล</strong><br>
+                    มหาวิทยาลัยบูรพา<br>
+                    เกรดเฉลี่ย: 3.29<br>
+                    โครงงานจบการศึกษา: เว็บไซต์สำหรับติดต่อเเละติดตามการทำงานของช่าง
+                </p>
+                <p class="en-content">
+                    <strong>Faculty of Informatics, Information Technology for Digital Industry</strong><br>
+                    Burapha University<br>
+                    GPA: 3.29<br>
+                    Graduation Project: Website for contacting and tracking technician work
+                </p>
             </div>
         </div>
-    </section>
 
-    <!-- ส่วนของประสบการณ์การทำงาน -->
-    <section class="work-experience">
-        <div class="container">
-            <h2 class="work-title animated">ประสบการณ์การทำงาน</h2>
+        <div class="expertise-item animated">
+            <div class="expertise-left">
+                <h3>Certificate</h3>
+                <p>2025</p>
+            </div>
+            <div class="expertise-divider"></div>
+            <div class="expertise-right">
+                <p class="th-content">
+                    <strong>Certificate of internship</strong><br>
+                    VIZDATA CO., LTD.<br>
+                    Internship Certificate for completing a 5-month internship program focused on frontend
+                    developer.
+                </p>
+                <p class="en-content">
+                    <strong>Certificate of Internship</strong><br>
+                    VIZDATA CO., LTD.<br>
+                    Internship Certificate for completing a 5-month internship program focused on frontend
+                    development.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
 
-            <div class="timeline">
-                <div class="timeline-item left animated">
-                    <div class="timeline-content">
-                        <div class="timeline-date">11 พฤศจิกายน 2024 - 14 มีนาคม 2025</div>
-                        <h3 class="timeline-position">Front End Developer Experienced</h3>
-                        <div class="timeline-company">VIZDATA CO., LTD.</div>
-                        <p>ทำตำเเหน่งพัฒนาเว็บไซต์เเละมือถือ เป็นคนทำหน้าที่พัฒนา ui เเละ ฟังชั่นต่างๆ รวมถึงการทำ
-                            rest-api
-                            เพื่อติดต่อกับหลังบ้าน</p>
+<!-- Work Experience Section -->
+<section class="work-experience">
+    <div class="container">
+        <h2 class="work-title animated">
+            <span class="th-content">ประสบการณ์การทำงาน</span>
+            <span class="en-content">Work Experience</span>
+        </h2>
+
+        <div class="timeline">
+            <div class="timeline-item left animated">
+                <div class="timeline-content">
+                    <div class="timeline-date">
+                        <span class="th-content">11 พฤศจิกายน 2024 - 14 มีนาคม 2025</span>
+                        <span class="en-content">November 11, 2024 - March 14, 2025</span>
                     </div>
+                    <h3 class="timeline-position">Front End Developer Experienced</h3>
+                    <div class="timeline-company">VIZDATA CO., LTD.</div>
+                    <p class="th-content">ทำตำเเหน่งพัฒนาเว็บไซต์เเละมือถือ เป็นคนทำหน้าที่พัฒนา ui เเละ ฟังชั่นต่างๆ
+                        รวมถึงการทำ
+                        rest-api เพื่อติดต่อกับหลังบ้าน</p>
+                    <p class="en-content">Worked as a web and mobile developer, responsible for developing UI and
+                        various functions, including creating REST APIs to communicate with backend systems.</p>
                 </div>
+            </div>
 
-                <div class="timeline-item right animated">
-                    <div class="timeline-content">
-                        <div class="timeline-date">กรกฏาคม 2024 - ตุลาคม 2024</div>
-                        <h3 class="timeline-position">Programmer</h3>
-                        <div class="timeline-company">Faculty of Informatics of Burapha University</div>
-                        <p>พัฒนาเว็บไซต์สำหรับติดต่อเเละติดตามการทำงานของช่าง</p>
+            <div class="timeline-item right animated">
+                <div class="timeline-content">
+                    <div class="timeline-date">
+                        <span class="th-content">กรกฏาคม 2024 - ตุลาคม 2024</span>
+                        <span class="en-content">July 2024 - October 2024</span>
                     </div>
+                    <h3 class="timeline-position">Programmer</h3>
+                    <div class="timeline-company">Faculty of Informatics of Burapha University</div>
+                    <p class="th-content">พัฒนาเว็บไซต์สำหรับติดต่อเเละติดตามการทำงานของช่าง</p>
+                    <p class="en-content">Developed a website for contacting and tracking technician work.</p>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- ส่วนของทักษะ -->
-    <section class="skills">
-        <div class="container">
-            <h2 class="skills-title animated">ทักษะและเครื่องมือที่ใช้</h2>
+<!-- Skills Section -->
+<section class="skills">
+    <div class="container">
+        <h2 class="skills-title animated">
+            <span class="th-content">ทักษะและเครื่องมือที่ใช้</span>
+            <span class="en-content">Skills & Tools</span>
+        </h2>
 
-            <div class="skills-container">
-                <div class="skill-category animated">
-                    <h3>Frontend Development</h3>
-                    <ul class="skill-list">
-                        <li>HTML/CSS</li>
-                        <li>JavaScript</li>
-                        <li>Vue.js</li>
-                        <li>Bootstrap</li>
-                    </ul>
-                </div>
+        <div class="skills-container">
+            <div class="skill-category animated">
+                <h3>Frontend Development</h3>
+                <ul class="skill-list">
+                    <li>HTML/CSS</li>
+                    <li>JavaScript</li>
+                    <li>Vue.js</li>
+                    <li>Bootstrap</li>
+                </ul>
+            </div>
 
-                <div class="skill-category animated">
-                    <h3>Backend Development</h3>
-                    <ul class="skill-list">
-                        <li>Node.js</li>
-                        <li>Express.js</li>
-                        <li>Python/FastAPI</li>
-                        <li>RESTful APIs</li>
-                    </ul>
-                </div>
+            <div class="skill-category animated">
+                <h3>Backend Development</h3>
+                <ul class="skill-list">
+                    <li>Node.js</li>
+                    <li>Express.js</li>
+                    <li>Python/FastAPI</li>
+                    <li>REST APIs</li>
+                </ul>
+            </div>
 
-                <div class="skill-category animated">
-                    <h3>Mobile Development</h3>
-                    <ul class="skill-list">
-                        <li>Flutter</li>
-                        <li>Dart</li>
-                    </ul>
-                </div>
+            <div class="skill-category animated">
+                <h3>Mobile Development</h3>
+                <ul class="skill-list">
+                    <li>Flutter</li>
+                    <li>Dart</li>
+                </ul>
+            </div>
 
-                <div class="skill-category animated">
-                    <h3>เครื่องมือและอื่นๆ</h3>
-                    <ul class="skill-list">
-                        <li>Git</li>
-                        <li>Docker</li>
-                        <li>Database (SQL/NoSQL)</li>
-                        <li>MongoDB</li>
-                        <li>MySQL</li>
-                        <li>Firebase</li>
-                    </ul>
-                </div>
+            <div class="skill-category animated">
+                <h3 class="th-content">เครื่องมือและอื่นๆ</h3>
+                <h3 class="en-content">Tools & Others</h3>
+                <ul class="skill-list">
+                    <li>Git</li>
+                    <li>Docker</li> 
+                    <li>Database (SQL/NoSQL)</li>
+                    <li>MongoDB</li>
+                    <li>MySQL</li>
+                    <li>Firebase</li>
+                </ul>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
 
     <script>

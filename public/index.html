@@ -9,22 +9,139 @@
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  
   <style>
-        :root {
-            --primary-color: #ffffff;
-            --secondary-color: #cccccc;
-            --text-color: #e5e5e5;
-            --light-bg: #121212;
-            --white: #161616;
-            --accent: #333333;
-            --gray-bg: #1a1a1a;
-            --hero-bg: #0f0f0f;
-            --about-bg: #1a1a1a;
-            --services-bg: #161616;
-            --cta-bg: #333333;
-            --footer-bg: #0a0a0a;
+    :root {
+      --primary-color: #ffffff;
+      --secondary-color: #cccccc;
+      --text-color: #e5e5e5;
+      --light-bg: #121212;
+      --white: #161616;
+      --accent: #333333;
+      --gray-bg: #1a1a1a;
+      --hero-bg: #0f0f0f;
+      --about-bg: #1a1a1a;
+      --services-bg: #161616;
+      --cta-bg: #333333;
+      --footer-bg: #0a0a0a;
+    }
 
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      line-height: 1.6;
+      background-color: var(--light-bg);
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background-color: var(--hero-bg);
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      width: 100%;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--primary-color);
+    }
+
+    .logo-line {
+      width: 30px;
+      height: 2px;
+      background-color: var(--primary-color);
+      transform: rotate(-45deg);
+      margin-right: 10px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-menu li {
+      margin-left: 40px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--secondary-color);
+    }
+
+   
+
+    /* Mobile menu button */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 21px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 10;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: var(--primary-color);
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    /* Overlay for mobile menu */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      z-index: 5;
+    }
 
     /* Main Content Styles */
     .main-container {
@@ -42,7 +159,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .profile-image-container {
@@ -50,7 +167,7 @@
       height: 200px;
       border-radius: 50%;
       overflow: hidden;
-      margin: 0 auto 30px;
+      margin: 0 auto 60px;
       background-color: var(--light-bg);
       border: 3px solid var(--accent);
     }
@@ -65,7 +182,8 @@
       font-family: 'Playfair Display', serif;
       font-size: 30px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 20px;
+      margin-top: 20px;
     }
 
     .title {
@@ -73,8 +191,8 @@
       letter-spacing: 2px;
       font-weight: 500;
       font-size: 14px;
-      margin-top: 20px;
-      margin-bottom: 40px;
+      margin-top: 0;
+      margin-bottom: 80px;
       position: relative;
       color: var(--secondary-color);
     }
@@ -163,55 +281,194 @@
       color: var(--light-bg);
     }
 
+    /* Hide elements for different languages */
+    [lang="en"] .th-content {
+      display: none;
+    }
+
+    [lang="th"] .en-content {
+      display: none;
+    }
+    
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    margin-left: 30px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.lang-btn:first-child {
+    border-right: none;
+    border-radius: 3px 0 0 3px;
+}
+
+.lang-btn:last-child {
+    border-radius: 0 3px 3px 0;
+}
+
+.lang-btn.active {
+    background-color: var(--accent);
+    color: var(--primary-color);
+}
+
+.lang-btn:hover:not(.active) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+    /* Responsive Styles */
+    @media (max-width: 992px) {
+      .container {
+        max-width: 960px;
+      }
+
+      .main-container {
+        max-width: 900px;
+      }
+
+      .greeting {
+        font-size: 70px;
+      }
+
+      .nav-menu li {
+        margin-left: 30px;
+      }
+    }
 
     @media (max-width: 768px) {
+      .container {
+        max-width: 720px;
+      }
+
       .main-container {
         flex-direction: column;
+        max-width: 100%;
+      }
+
+      .profile-section,
+      .content-section {
+        padding: 40px 30px;
       }
 
       .greeting {
         font-size: 60px;
       }
 
+      .tagline {
+        font-size: 24px;
+      }
+
+      /* Mobile menu styles */
+      .menu-toggle {
+        display: flex;
+      }
+
       .nav-menu {
-        display: none;
-      }
-
-      .footer-content {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background-color: var(--hero-bg);
         flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 0;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
       }
 
-      .footer-links {
-        margin-top: 20px;
+      .nav-menu.active {
+        right: 0;
       }
 
-      .footer-links li {
-        margin: 0 15px 10px;
+      .nav-menu li {
+        margin: 15px 0;
+      }
+
+      .nav-menu a {
+        font-size: 18px;
+      }
+
+      /* Language switcher mobile */
+      .lang-switcher {
+        margin: 20px 0 0;
+      }
+
+      /* Hamburger menu animation */
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      .overlay.active {
+        display: block;
       }
     }
 
     @media (max-width: 576px) {
-      .hero-title {
-        font-size: 4rem;
+      .container {
+        padding: 0 15px;
       }
 
-      .nav-menu li {
-        margin-left: 20px;
+      .profile-section,
+      .content-section {
+        padding: 30px 20px;
+      }
+
+      .profile-image-container {
+        width: 150px;
+        height: 150px;
+        margin-bottom: 40px;
       }
 
       .greeting {
-        font-size: 2.5rem;
+        font-size: 45px;
       }
 
       .tagline {
-        font-size: 1.5rem;
+        font-size: 20px;
+      }
+
+      .name {
+        font-size: 26px;
+      }
+
+      .title {
+        font-size: 12px;
+        margin-bottom: 60px;
+      }
+
+      .buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
       }
     }
   </style>
 </head>
 
 <body>
-  <!-- Header styled like your other pages -->
+  <!-- Header with responsive navigation -->
   <header>
     <div class="container">
       <nav>
@@ -219,15 +476,38 @@
           <div class="logo-line"></div>
           <span class="logo-text">TrinResume</span>
         </a>
-        <ul class="nav-menu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="expertise.html">About</a></li>
-          <li><a href="services.html">Project</a></li>
-    
+
+        <div style="display: flex; align-items: center;">
+          <!-- Language Switcher -->
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang="th">TH</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <button class="menu-toggle" id="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="th-content">หน้าหลัก</a><a href="index.html" class="en-content">Home</a></li>
+          <li><a href="expertise.html" class="th-content">เกี่ยวกับ</a><a href="expertise.html"
+              class="en-content">About</a></li>
+          <li><a href="services.html" class="th-content">โปรเจกต์</a><a href="services.html"
+              class="en-content">Project</a></li>
+          <!-- Mobile Language Switcher (only shows in mobile view) -->
+          <li class="lang-switcher" style="display: none;">
+            <button class="lang-btn active" data-lang="th">TH</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+          </li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <div class="overlay" id="overlay"></div>
 
   <!-- Main content styled like the template -->
   <div class="container">
@@ -238,65 +518,62 @@
             <img src="/images/pai.jpg" alt="Trin Detchot" class="profile-image">
           </div>
           <h2 class="name">Trin Detchot</h2>
-          <div class="title">Web & Mobile Developer</div>
+          <div class="title">
+            <span class="th-content">นักพัฒนาเว็บและโมบาย</span>
+            <span class="en-content">Web & Mobile Developer</span>
+          </div>
         </div>
 
         <div class="social-icons">
-          <a href="#" aria-label="Facebook">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-            </svg>
-          </a>
-          <a href="#" aria-label="Twitter">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          <a href="https://github.com/paidetchot" aria-label="GitHub">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path
-                d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z">
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
               </path>
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          <a href="#" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg>
           </a>
         </div>
       </div>
 
       <div class="content-section">
-        <h1 class="greeting">Hello</h1>
-        <h2 class="tagline">Here's who I am & what I do</h2>
-
+        <h1 class="greeting">
+          <span class="th-content">สวัสดี</span>
+          <span class="en-content">Hello</span>
+        </h1>
+        <h2 class="tagline">
+          <span class="th-content">นี่คือตัวตนและสิ่งที่ผมทำ</span>
+          <span class="en-content">Here's who I am & what I do</span>
+        </h2>
         <p class="description">
-          I am a newly graduated web and mobile application developer with a strong passion for creating digital
-          solutions that meet both user needs and business goals. I have hands-on experience gained through coursework
-          and real-world projects in HTML, CSS, JavaScript, Python, and Node.js. Additionally, I have started developing
-          my skills in Dart and Flutter to build high-quality mobile applications. I also have experience in designing
-          and developing APIs, including RESTful APIs, to efficiently connect frontend and backend systems.
+          <span class="th-content">
+            ผมเป็นนักพัฒนาเว็บและโมบายที่เพิ่งจบการศึกษา
+            มีความหลงใหลในการสร้างโซลูชันดิจิทัลที่ตอบสนองความต้องการของผู้ใช้และเป้าหมายทางธุรกิจ
+            ผมมีประสบการณ์ตรงในการใช้ HTML, CSS, JavaScript, Python และ Node.js ผ่านงานเรียนและโปรเจกต์ในโลกจริง<br><br>
+            นอกจากนี้ ผมกำลังพัฒนาทักษะใน Dart และ Flutter สำหรับการพัฒนาแอปพลิเคชันมือถือ
+            ผมยังมีประสบการณ์ในการออกแบบและพัฒนา REST API เพื่อเชื่อมต่อระบบฟรอนต์เอนด์และแบ็กเอนด์อย่างมีประสิทธิภาพ
+          </span>
+          <span class="en-content">
+            I am a newly graduated web and mobile developer passionate about creating digital solutions that meet user
+            needs and business goals.
+            I have hands-on experience with HTML, CSS, JavaScript, Python, and Node.js through coursework and real-world
+            projects.<br><br>
+            Additionally, I am developing my skills in Dart and Flutter for mobile app development.
+            I also have experience in designing and developing REST API to efficiently connect frontend and backend
+            systems.
+          </span>
         </p>
-
         <div class="buttons">
-          <a href="#" class="btn">RESUME</a>
-          <a href="#" class="btn">PROJECTS</a>
+          <a href="#" class="btn">
+            <span class="th-content">เรซูเม่</span>
+            <span class="en-content">RESUME</span>
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Footer that matches your style -->
- 
+  
 </body>
 
 </html>
