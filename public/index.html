@@ -13,17 +13,20 @@
   <style>
     :root {
       --primary-color: #ffffff;
-      --secondary-color: #cccccc;
-      --text-color: #e5e5e5;
-      --light-bg: #121212;
-      --white: #161616;
-      --accent: #333333;
-      --gray-bg: #1a1a1a;
-      --hero-bg: #0f0f0f;
-      --about-bg: #1a1a1a;
-      --services-bg: #161616;
-      --cta-bg: #333333;
-      --footer-bg: #0a0a0a;
+      --secondary-color: #b5b5b5;
+      --text-color: #d7d7d7;
+      --light-bg: #0e0e0f;
+      --white: #141416;
+      --accent: #2a2a2a;
+      --gray-bg: #191a1c;
+      --hero-bg: #0c0c0d;
+      --about-bg: #161719;
+      --services-bg: #141416;
+      --cta-bg: #2c2c2f;
+      --footer-bg: #0a0b0d;
+      --brand-1: #7c5cff;
+      --brand-2: #00e0ff;
+      --brand-3: #00d17a;
     }
 
     * {
@@ -37,7 +40,11 @@
       color: var(--text-color);
       line-height: 1.6;
       background-color: var(--light-bg);
+      background-image: radial-gradient(60% 60% at 10% 0%, rgba(124,92,255,0.15) 0%, rgba(124,92,255,0) 60%),
+                        radial-gradient(50% 50% at 90% 10%, rgba(0,224,255,0.18) 0%, rgba(0,224,255,0) 60%),
+                        radial-gradient(40% 40% at 50% 90%, rgba(0,209,122,0.12) 0%, rgba(0,209,122,0) 60%);
       width: 100%;
+      min-height: 100vh;
     }
 
     .container {
@@ -146,10 +153,25 @@
     /* Main Content Styles */
     .main-container {
       display: flex;
-      max-width: 1000px;
-      margin: 50px auto;
-      background-color: var(--white);
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      max-width: 1100px;
+      margin: 70px auto;
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .main-container::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      background: radial-gradient(600px 140px at -10% -10%, rgba(124,92,255,0.12) 0%, rgba(124,92,255,0) 60%),
+                  radial-gradient(500px 120px at 110% -10%, rgba(0,224,255,0.12) 0%, rgba(0,224,255,0) 60%);
+      z-index: 0;
     }
 
     .profile-section {
@@ -160,6 +182,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.8s ease both;
     }
 
     .profile-image-container {
@@ -169,7 +194,13 @@
       overflow: hidden;
       margin: 0 auto 60px;
       background-color: var(--light-bg);
-      border: 3px solid var(--accent);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 30px rgba(124,92,255,0.15), 0 2px 10px rgba(0,0,0,0.4);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .profile-image-container:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 40px rgba(124,92,255,0.24), 0 8px 24px rgba(0,0,0,0.35);
     }
 
     .profile-image {
@@ -231,14 +262,22 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeUp 0.9s ease both;
     }
 
     .greeting {
       font-family: 'Playfair Display', serif;
-      font-size: 80px;
+      font-size: 84px;
       font-weight: 900;
       margin-bottom: 20px;
-      color: var(--primary-color);
+      background-image: linear-gradient(120deg, var(--primary-color), var(--brand-2), var(--brand-1));
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 8s ease infinite;
     }
 
     .tagline {
@@ -264,21 +303,45 @@
 
     .btn {
       display: inline-block;
-      padding: 12px 30px;
-      border: 1px solid var(--primary-color);
+      padding: 12px 28px;
+      border: 1px solid rgba(255,255,255,0.24);
       text-decoration: none;
       color: var(--primary-color);
       font-size: 0.9rem;
       letter-spacing: 1px;
-      transition: all 0.3s ease;
+      transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
       cursor: pointer;
       background: transparent;
       font-family: 'Poppins', sans-serif;
     }
 
     .btn:hover {
-      background-color: var(--primary-color);
-      color: var(--light-bg);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 224, 255, 0.15);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--brand-2), var(--brand-1));
+      color: #0b0b0b;
+      border: none;
+      box-shadow: 0 10px 20px rgba(124,92,255,0.25);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 14px 26px rgba(124,92,255,0.35);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border-color: rgba(255,255,255,0.28);
+      color: var(--primary-color);
+    }
+
+    .btn.secondary:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--primary-color);
+      box-shadow: 0 8px 18px rgba(255,255,255,0.08);
     }
 
     /* Hide elements for different languages */
@@ -323,6 +386,56 @@
 .lang-btn:hover:not(.active) {
     background-color: rgba(255, 255, 255, 0.1);
 }
+
+    /* Skill badges */
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+      margin-bottom: 34px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--secondary-color);
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 70px;
+      padding: 24px 0 40px;
+      background: transparent;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      color: var(--secondary-color);
+      font-size: 14px;
+    }
+
+    /* Animations */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Responsive Styles */
     @media (max-width: 992px) {
@@ -401,6 +514,12 @@
       /* Language switcher mobile */
       .lang-switcher {
         margin: 20px 0 0;
+      }
+
+      /* Ensure the language switcher item inside the mobile nav is visible */
+      .nav-menu .lang-switcher {
+        display: flex !important;
+        gap: 8px;
       }
 
       /* Hamburger menu animation */
@@ -563,10 +682,24 @@
             systems.
           </span>
         </p>
+        <div class="skill-badges" aria-label="Skills">
+          <span class="badge">HTML</span>
+          <span class="badge">CSS</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">Python</span>
+          <span class="badge">Node.js</span>
+          <span class="badge">Dart</span>
+          <span class="badge">Flutter</span>
+          <span class="badge">REST API</span>
+        </div>
         <div class="buttons">
-          <a href="/Resume-for-work.pdf" class="btn" download>
+          <a href="/Resume-for-work.pdf" class="btn primary" download>
             <span class="th-content">เรซูเม่</span>
             <span class="en-content">RESUME</span>
+          </a>
+          <a href="/services.html" class="btn secondary">
+            <span class="th-content">โปรเจกต์</span>
+            <span class="en-content">PROJECTS</span>
           </a>
         </div>
 
@@ -574,7 +707,23 @@
     </div>
   </div>
 
-  
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Trin Detchot. All rights reserved.</p>
+      <div class="social-icons">
+        <a href="https://github.com/paidetchot" aria-label="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var y = document.getElementById('year');
+      if (y) { y.textContent = new Date().getFullYear(); }
+    });
+  </script>
 </body>
 
 </html>
